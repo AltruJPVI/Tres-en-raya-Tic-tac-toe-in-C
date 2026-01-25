@@ -1,7 +1,7 @@
 This was my fist "big" proyect, made just for fun while leaning C in muy fist year of university. At the beginning, I just thougth about creating a goodlooking,
 clean and "hacker-like" visual interface where you have two modalities: Single player (vs machine) and multiplayer (2 players). My machine AI was, at those days, basically random.
 
-1 year has passed and I thougth about uploading it here so that it doesn't get lost. The main issue was that I coded it for windows at the time, but I'm currently using linux.
+1 year has passed and I thougth about uploading it here so that the proyect doesn't get lost. The main issue was that I coded it for windows at the time, but I'm currently using linux.
 So I made some changes and made a "port" for linux (the windows version has being commented in the code). Now you can now compile it on linux and windows. 
 
 Somehow I dind't want my machine to be so stupid, specially being an AI student, that would be a bit embarrasing. I decided to create a second mode for de Single player 
