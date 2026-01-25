@@ -3,7 +3,7 @@ clean and "hacker-like" visual interface where you have two modalities: Single p
 
 1 year has passed and I thougth about uploading it here so that the proyect doesn't get lost. The main issue was that I coded it for windows at the time, but I'm currently using linux. I needed to make some changes to create a "port" for linux (the windows version has being commented in the code). Finally now you can now compile it on linux and windows. 
 
-Somehow I dind't want my machine AI to be so stupid, specially being an AI student, that would be a bit embarrasing. I decided to create a second mode for thee Single player 
+Somehow I dind't want my machine AI to be so stupid, specially being an AI student, that would be a bit embarrasing. So I decided to create a second mode for thee Single player 
 mode using a search adversarial algorithm: minimax. The algorith itself is very well know and it works really good semi-small cero sum games sucha as this one
 (no neeed to even use alpha-betha to cut branches). The minimax that is implemented here has a small heuristic that favors fast winnning and slow looses.
 
