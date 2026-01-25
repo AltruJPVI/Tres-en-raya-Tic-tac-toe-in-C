@@ -10,3 +10,5 @@ mode, using a search adversarial algorithm: minimax. The algorith itself is very
 I might also implement a Q-learning algorithm in the future. For now, The game is pretty solid, with 2 levels of AI to play with and a multiplayer mode.
 
 Feel free to experiment with ASCII characters, as they migth vary a bit deppending on the OS and console you are using.
+
+I dind't chage the core logic of the code, as I'm very proud of the code desing I came up with years ago. Maybe its not the most efficient one, but it's made by me and that is what matter to me the most.
