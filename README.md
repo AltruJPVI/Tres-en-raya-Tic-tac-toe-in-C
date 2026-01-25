@@ -7,6 +7,6 @@ Somehow I dind't want my machine AI to be so stupid, specially being an AI stude
 mode, using a search adversarial algorithm: minimax. The algorith itself is very well know and it works really good in semi-small cero sum games, such as this one
 (no neeed to even use alpha-betha to cut branches). The minimax that is implemented here has a small heuristic that favors fast winnning and slow looses.
 
-I might also implement a Q-learning algorithm in the future. For now, The interface is pretty solid.
+I might also implement a Q-learning algorithm in the future. For now, The game is pretty solid, with 2 levels of AI to play with and a multiplayer mode.
 
 Feel free to experiment with ASCII characters, as they migth vary a bit deppending on the OS and console you are using.
