@@ -11,4 +11,4 @@ I might also implement a Q-learning algorithm in the future. For now, The game i
 
 Feel free to experiment with ASCII characters, as they migth vary a bit deppending on the OS and console you are using.
 
-I dind't change the core logic of the code, as I'm very proud of the code desing I came up with years ago. Maybe its not the most efficient one, but it's the one I came up with.
+I dind't change the core logic of the code, as I'm very proud of the code desing I came up with years ago. Maybe its not the most efficient one, but it's mine.
