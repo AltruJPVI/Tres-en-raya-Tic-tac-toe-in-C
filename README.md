@@ -1,4 +1,4 @@
-This was my fist "big" proyect I made judt for fun while leaning C in muy fist year of university. At the beginning, I just thougth about creating a goodlooking,
+This was my fist "big" proyect made just for fun while leaning C in muy fist year of university. At the beginning, I just thougth about creating a goodlooking,
 clean and "hacker-like" visual interface where you have two modalities: Single player (vs machine) and multiplayer (2 players). The machine IA was basically random.
 
 1 year has passed and I thougth about uploading it here so that it doesn't get lost. The main issue was that I coded it for windows at the time, but I'm currently using linux.
