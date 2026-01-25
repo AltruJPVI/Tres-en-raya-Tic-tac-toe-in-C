@@ -1,0 +1,13 @@
+This was my fist "big" proyect I made judt for fun while leaning C in muy fist year of university. At the beginning, I just thougth about creating a goodlooking,
+clean and "hacker-like" visual interface where you have two modalities: Single player (vs machine) and multiplayer (2 players). The machine IA was basically random.
+
+1 year has passed and I thougth about uploading it here so that it doesn't get lost. The main issue was that I coded it for windows at the time, but I'm currently using linux.
+So I made some changes and made a "port" for linux (the windows version has being commented in the code). Now you can now compile it on linux and windows. 
+
+Somehow I dind't want my machine to be so stupid, specially being an AI student, that would be a bit embarrasing. I decided to create a second mode for de Single player 
+mode using a search adversarial algorithm: minimax. The algorith itself is very well know and it works really good semi-small cero sum games sucha as this one
+(no neeed to even use alpha-betha to cut branches). The minimax that is implemented here has a small heuristic that favors fast winnning and slow looses.
+
+I might also implement a Q-learning algorithm in the future. For now, The interface is pretty solid.
+
+Feel free to experiment with ASCII characters, as they migth vary a bit deppending on the OS and console you are using.
