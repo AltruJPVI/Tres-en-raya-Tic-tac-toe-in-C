@@ -5,7 +5,7 @@ clean and "hacker-like" visual interface where you have two modalities: Single p
 
 Somehow I dind't want my machine AI to be so stupid, specially being an AI student, that would be a bit embarrasing. So I decided to create a second mode for the Single player 
 mode, using a search adversarial algorithm: minimax. The algorith itself is very well know and it works really good in semi-small cero sum games, such as this one
-(no neeed to even use alpha-betha to cut branches). The minimax that is implemented here has a small heuristic that favors fast winnning and slow looses.
+(no neeed to even use alpha-betha to cut branches). The minimax that is implemented here has a small heuristic that favors fast winnning and slow losses.
 
 I might also implement a Q-learning algorithm in the future. For now, The game is pretty solid, with 2 levels of AI to play with and a multiplayer mode.
 
