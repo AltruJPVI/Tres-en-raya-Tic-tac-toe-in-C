@@ -1,13 +1,39 @@
 #include <stdio.h>
 #include <stdlib.h>
-// #include <conio.h>      // NO EXISTE EN LINUX
-// #include <windows.h>    // NO EXISTE EN LINUX
 #include <string.h>
 #include <time.h>
-#include <unistd.h>
-#include <termios.h>      // PARA getch() EN LINUX
 
-#define VACIO '.'         // CASILLA VACIA (EL 219 DE WINDOWS NO SE VE BIEN EN LINUX/UTF-8)
+/* ============================================================
+   PARTE DEPENDIENTE DEL SISTEMA OPERATIVO
+   _WIN32 lo define automaticamente cualquier compilador de Windows
+   (MinGW, Visual Studio...). Si no esta definido, es Linux/macOS.
+   ============================================================ */
+#ifdef _WIN32
+
+#include <conio.h>
+#include <windows.h>
+#include <io.h>
+
+#define VACIO 219         // BLOQUE RELLENO EN LA CONSOLA DE WINDOWS (CP437)
+
+int HayTerminal(void){ return _isatty(_fileno(stdin)); }
+void ConfigurarConsola(void){ system("mode con: cols=80 lines=40"); system("COLOR 02"); }
+void LimpiarPantalla(void){ system("cls"); }
+void Esperar(int segundos){ Sleep(segundos*1000); }
+void Salir(int codigo){ exit(codigo); }
+int LeerTecla(void){ return _getch(); }
+
+#else  // LINUX / MACOS
+
+#include <unistd.h>
+#include <termios.h>
+
+#define VACIO '.'         // EL 219 NO ES UN CARACTER VALIDO EN UTF-8
+
+int HayTerminal(void){ return isatty(0); }
+void ConfigurarConsola(void){ printf("\033[32m"); }            // COLOR VERDE
+void LimpiarPantalla(void){ printf("\033[2J\033[H"); fflush(stdout); }
+void Esperar(int segundos){ fflush(stdout); sleep(segundos); }
 
 // SALE DEL PROGRAMA RESTAURANDO EL COLOR DE LA TERMINAL
 void Salir(int codigo){
@@ -15,10 +41,11 @@ void Salir(int codigo){
     exit(codigo);
 }
 
-// FUNCIÓN ALTERNATIVA A getch() PARA LINUX
-int getch(void) {
+// ALTERNATIVA A getch() DE conio.h: LEE UNA TECLA SIN ESPERAR AL ENTER
+int LeerTecla(void) {
     struct termios oldattr, newattr;
     int ch;
+    fflush(stdout);
     if (tcgetattr(0, &oldattr) != 0)   // SIN TERMINAL: LECTURA NORMAL
         ch = getchar();
     else{
@@ -33,6 +60,9 @@ int getch(void) {
     return ch;
 }
 
+#endif
+/* ============================================================ */
+
 void Jugar(char , char);
 void Dibujar(unsigned char Tablero[][4]);
 int Comprobar(unsigned char Tablero[][4]);
@@ -41,8 +71,8 @@ int Movimientos(unsigned char Tablero[][4], int mov[9][2]);
 int Minimax(unsigned char Tablero[][4], int , int *, int *,int);
 
 int main(){
-	if (!isatty(0)){  // SIN TERMINAL (P. EJ. DOBLE CLIC) NO SE PUEDE JUGAR
-		fprintf(stderr, "Este juego hay que ejecutarlo desde una terminal: ./JUEGO_TRESenRAYA_LINUX\n");
+	if (!HayTerminal()){  // SIN TERMINAL (P. EJ. DOBLE CLIC EN LINUX) NO SE PUEDE JUGAR
+		fprintf(stderr, "Este juego hay que ejecutarlo desde una terminal.\n");
 		return 1;
 	}
 	srand(time(NULL));
@@ -50,10 +80,8 @@ int main(){
 	char IA='1';
 	int jugar=0;
 	do{
-	    // system("mode con: cols=80 lines=40");  // WINDOWS ONLY
-	    // system("COLOR 02");                     // WINDOWS ONLY
-	    printf("\033[2J\033[H");                   // ALTERNATIVA LINUX: LIMPIAR PANTALLA
-	    printf("\033[32m");                        // ALTERNATIVA LINUX: COLOR VERDE
+	    ConfigurarConsola();
+	    LimpiarPantalla();
 	    for(int i=0;i<8;i++){printf("\n");}
 	    for(int i=0;i<6;i++){printf("\t");}
 	    printf("TRES EN RAYA\n\n");
@@ -63,8 +91,7 @@ int main(){
 		printf("1 - UN JUGADOR |  2 - MULTIJUGADOR\n\n");
 	    for(int i=0;i<6;i++){printf("\t");}
 		printf("  0 - SALIR\n\n\n");
-	    opcion=getch();
-	    //system("cls");
+	    opcion=LeerTecla();
 	    if (opcion=='0')
 	        jugar=1;
 		if (opcion=='1'){
@@ -75,13 +102,13 @@ int main(){
 			for(int i=0;i<5;i++){printf("\t");}
 	    	printf("2 - DIFICIL (MINIMAX)");
 			do{  // SOLO SE ACEPTA 1 O 2 (CON OTRA TECLA f Y c QUEDABAN SIN VALOR)
-				IA=getch();
+				IA=LeerTecla();
 			}while(IA!='1' && IA!='2');
 		}
 
 	    if(opcion=='1' || opcion=='2'){
 	        Jugar(opcion,IA);
-	        getch();
+	        LeerTecla();
 	    }
     }while(!jugar);
 
@@ -95,8 +122,7 @@ void Jugar(char opcion, char IA){
 	int f,c,n=0,error,ganar=0,ch;
 	while(n<10){
         
-		// system("cls");                    // WINDOWS ONLY
-		system("clear");                     // ALTERNATIVA LINUX
+		LimpiarPantalla();
         ganar=Comprobar(Tablero);
 	    for(int i=0;i<6;i++){printf("\t");}
 
@@ -122,7 +148,7 @@ void Jugar(char opcion, char IA){
 				for(int i=0;i<6;i++){printf("\t");}
 				printf(" TURNO DE LA MAQUINA\n");
 	    		Maquina(&f,&c,Tablero,IA);
-	    		sleep(2);
+	    		Esperar(2);
 	    	}
 
 	    	else{
