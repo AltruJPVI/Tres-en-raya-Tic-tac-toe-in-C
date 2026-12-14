@@ -15,6 +15,7 @@
 #include <io.h>
 
 #define VACIO 219         // BLOQUE RELLENO EN LA CONSOLA DE WINDOWS (CP437)
+#define BLOQUE "\xDB\xDB"   // DOS BLOQUES 219 PARA DIBUJAR LA CASILLA VACIA
 
 int HayTerminal(void){ return _isatty(_fileno(stdin)); }
 void ConfigurarConsola(void){ system("mode con: cols=80 lines=40"); system("COLOR 02"); }
@@ -28,7 +29,8 @@ int LeerTecla(void){ return _getch(); }
 #include <unistd.h>
 #include <termios.h>
 
-#define VACIO '.'         // EL 219 NO ES UN CARACTER VALIDO EN UTF-8
+#define VACIO '.'         // MARCA INTERNA DE CASILLA VACIA (EL 219 NO EXISTE EN UTF-8)
+#define BLOQUE "\xE2\x96\x88\xE2\x96\x88"  // DOS BLOQUES RELLENOS (U+2588) EN UTF-8
 
 int HayTerminal(void){ return isatty(0); }
 void ConfigurarConsola(void){ printf("\033[32m"); }            // COLOR VERDE
@@ -204,8 +206,12 @@ void Dibujar(unsigned char Tablero[][4]){
 	for(int i=0;i<3;i++){
 		for(int i=0;i<5;i++){printf("\t");}
 
-		for (int j=0;j<3;j++)
-			printf("%c%c\t\t",Tablero[i][j],Tablero[i][j]);
+		for (int j=0;j<3;j++){
+			if(Tablero[i][j]==VACIO)
+				printf("%s\t\t",BLOQUE);
+			else
+				printf("%c%c\t\t",Tablero[i][j],Tablero[i][j]);
+		}
 	
 		printf("\n\n\n\n");
 	}
