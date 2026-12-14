@@ -7,16 +7,29 @@
 #include <unistd.h>
 #include <termios.h>      // PARA getch() EN LINUX
 
+#define VACIO '.'         // CASILLA VACIA (EL 219 DE WINDOWS NO SE VE BIEN EN LINUX/UTF-8)
+
+// SALE DEL PROGRAMA RESTAURANDO EL COLOR DE LA TERMINAL
+void Salir(int codigo){
+    printf("\033[0m\n");
+    exit(codigo);
+}
+
 // FUNCIÓN ALTERNATIVA A getch() PARA LINUX
 int getch(void) {
     struct termios oldattr, newattr;
     int ch;
-    tcgetattr(0, &oldattr);
-    newattr = oldattr;
-    newattr.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(0, TCSANOW, &newattr);
-    ch = getchar();
-    tcsetattr(0, TCSANOW, &oldattr);
+    if (tcgetattr(0, &oldattr) != 0)   // SIN TERMINAL: LECTURA NORMAL
+        ch = getchar();
+    else{
+        newattr = oldattr;
+        newattr.c_lflag &= ~(ICANON | ECHO);
+        tcsetattr(0, TCSANOW, &newattr);
+        ch = getchar();
+        tcsetattr(0, TCSANOW, &oldattr);
+    }
+    if (ch == EOF)                      // NO HAY MAS ENTRADA: SALIR EN VEZ DE REPETIR EL BUCLE
+        Salir(0);
     return ch;
 }
 
@@ -28,6 +41,10 @@ int Movimientos(unsigned char Tablero[][4], int mov[9][2]);
 int Minimax(unsigned char Tablero[][4], int , int *, int *,int);
 
 int main(){
+	if (!isatty(0)){  // SIN TERMINAL (P. EJ. DOBLE CLIC) NO SE PUEDE JUGAR
+		fprintf(stderr, "Este juego hay que ejecutarlo desde una terminal: ./JUEGO_TRESenRAYA_LINUX\n");
+		return 1;
+	}
 	srand(time(NULL));
 	char opcion;
 	char IA='1';
@@ -43,9 +60,13 @@ int main(){
 	    for(int i=0;i<5;i++){printf("\t");}
 	    printf("Presione una tecla para empezar...\n\n\n\n");
 	    for(int i=0;i<5;i++){printf("\t");}
-		printf("1 - UN JUGADOR |  2 - MULTIJUGADOR\n\n\n");
+		printf("1 - UN JUGADOR |  2 - MULTIJUGADOR\n\n");
+	    for(int i=0;i<6;i++){printf("\t");}
+		printf("  0 - SALIR\n\n\n");
 	    opcion=getch();
 	    //system("cls");
+	    if (opcion=='0')
+	        jugar=1;
 		if (opcion=='1'){
 			for(int i=0;i<5;i++){printf("\t");}
 	    	printf("NIVEL DE LA IA:\n\n");
@@ -53,7 +74,9 @@ int main(){
 	    	printf("1 - FACIL (RANDOM)\n");
 			for(int i=0;i<5;i++){printf("\t");}
 	    	printf("2 - DIFICIL (MINIMAX)");
-			IA=getch();
+			do{  // SOLO SE ACEPTA 1 O 2 (CON OTRA TECLA f Y c QUEDABAN SIN VALOR)
+				IA=getch();
+			}while(IA!='1' && IA!='2');
 		}
 
 	    if(opcion=='1' || opcion=='2'){
@@ -62,13 +85,14 @@ int main(){
 	    }
     }while(!jugar);
 
+	Salir(0);
 	return 0;
 }
 
 void Jugar(char opcion, char IA){
 	
-	unsigned char Tablero[3][4]={{219,219,219,'\0'},{219,219,219,'\0'},{219,219,219,'\0'}};
-	int f,c,n=0,error,ganar=0;
+	unsigned char Tablero[3][4]={{VACIO,VACIO,VACIO,'\0'},{VACIO,VACIO,VACIO,'\0'},{VACIO,VACIO,VACIO,'\0'}};
+	int f,c,n=0,error,ganar=0,ch;
 	while(n<10){
         
 		// system("cls");                    // WINDOWS ONLY
@@ -108,9 +132,11 @@ void Jugar(char opcion, char IA){
 				    printf("   COORDENADAS:");
 				    error=scanf("%i%i",&f,&c);//Hay que dejar espacio en blanco
 					//error vale 0,1 y 2 dependiendo de cuantos numeros haya leido correctamente
-				    while(getchar()!='\n');//limpiar el buffer
+				    if(error==EOF)//no hay mas entrada: salir
+				    	Salir(0);
+				    while((ch=getchar())!='\n' && ch!=EOF);//limpiar el buffer
 
-				}while(error!=2 || f<0 || c<0 || f>3 || c>3 || (f && c && Tablero[f-1][c-1]!=219));
+				}while(error!=2 || f<0 || c<0 || f>3 || c>3 || (f && c && Tablero[f-1][c-1]!=VACIO));
 				/*Si sel scanf da error por formato incorrecto,
 				si los numeros no estan entre o y 3 o si la casilla 
 				esta ocupada vuelve a pedir coordenadas*/
@@ -202,7 +228,7 @@ int Movimientos(unsigned char Tablero[][4], int mov[9][2]){
 	int k=0;
 	for (int i=0; i<3; i++){
 		for (int j=0; j<3; j++){
-			if (Tablero[i][j]==219){
+			if (Tablero[i][j]==VACIO){
 				mov[k][0]=i;
 				mov[k][1]=j;
 				k++;
